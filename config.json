@@ -66,5 +66,6 @@
             },
     "download_urls":  {
 
-                      }
+                      },
+    "honor_patch_opt_ins":  true
 }
