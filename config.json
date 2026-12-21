@@ -33,10 +33,10 @@
                                                 },
                         "com.instagram.android":  {
                                                       "name":  "instagram-piko",
-                                                      "repo":  "crimera/piko",
-                                                      "branch":  "dev",
+                                                      "repo":  "SysAdminDoc/HushGram",
+                                                      "branch":  "main",
                                                       "apkmirror_path":  "instagram/instagram-instagram",
-                                                      "display_name":  "Instagram (Piko)"
+                                                      "display_name":  "Instagram (HushGram)"
                                                   },
                         "com.facebook.orca":  {
                                                   "name":  "messenger",
