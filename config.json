@@ -34,7 +34,7 @@
                         "com.instagram.android":  {
                                                       "name":  "instagram-piko",
                                                       "repo":  "crimera/piko",
-                                                      "branch":  "main",
+                                                      "branch":  "dev",
                                                       "apkmirror_path":  "instagram/instagram-instagram",
                                                       "display_name":  "Instagram (Piko)"
                                                   },
