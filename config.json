@@ -43,7 +43,8 @@
                                                   "repo":  "SysAdminDoc/HushMessenger",
                                                   "branch":  "main",
                                                   "apkmirror_path":  "facebook-2/messenger",
-                                                  "display_name":  "Messenger (HushMessenger)"
+                                                  "display_name":  "Messenger (HushMessenger)",
+                                                  "pin_patch_tag":  "v0.32.0"
                                               },
                         "com.google.android.apps.photos":  {
                                                                "name":  "photos",
