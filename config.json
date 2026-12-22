@@ -40,10 +40,10 @@
                                                   },
                         "com.facebook.orca":  {
                                                   "name":  "messenger",
-                                                  "repo":  "rushiforai/morphe-patches",
+                                                  "repo":  "SysAdminDoc/HushMessenger",
                                                   "branch":  "main",
                                                   "apkmirror_path":  "facebook-2/messenger",
-                                                  "display_name":  "Messenger"
+                                                  "display_name":  "Messenger (HushMessenger)"
                                               },
                         "com.google.android.apps.photos":  {
                                                                "name":  "photos",
