@@ -8,7 +8,10 @@
                                                            "repo":  "MorpheApp/morphe-patches",
                                                            "branch":  "dev",
                                                            "apkmirror_path":  "google-inc/youtube",
-                                                           "display_name":  "YouTube"
+                                                           "display_name":  "YouTube",
+                                                           "additional_patch_repos":  [
+                                                                                          "mongkokman91/morphe-ai-tldr-patches"
+                                                                                      ]
                                                        },
                         "com.google.android.apps.youtube.music":  {
                                                                       "name":  "ytmusic",
@@ -22,7 +25,10 @@
                                                      "repo":  "MorpheApp/morphe-patches",
                                                      "branch":  "main",
                                                      "apkmirror_path":  "redditinc/reddit",
-                                                     "display_name":  "Reddit"
+                                                     "display_name":  "Reddit",
+                                                     "additional_patch_repos":  [
+                                                                                    "mongkokman91/morphe-ai-tldr-patches"
+                                                                                ]
                                                  },
                         "com.twitter.android":  {
                                                     "name":  "x-piko",
