@@ -91,6 +91,10 @@ for app_name in "${APPS[@]}"; do
       ' "$app_name" 2>/dev/null || true
     )"
   fi
+  case "$extra_suffix" in
+    -[A-Za-z0-9._-]*) ;;
+    *) extra_suffix="" ;;
+  esac
   if [ -n "$extra_suffix" ]; then
     case "$version_str" in
       *"$extra_suffix") ;;
