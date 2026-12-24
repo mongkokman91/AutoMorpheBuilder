@@ -76,7 +76,25 @@ const CONFIG_FILE = process.env.CONFIG_FILE || './config.json';
  * an unresolved APK version is kept in the matrix so the build still
  * runs.
  */
-function decide(matrix, apkVersions, releaseExists) {
+function extraTagSuffix(config, appId, repoVersions) {
+  const entry = config?.patch_repos?.[appId];
+  const extras = Array.isArray(entry?.additional_patch_repos) ? entry.additional_patch_repos : [];
+  if (!extras.length || !repoVersions) return '';
+  const parts = [];
+  for (const repo of extras) {
+    const spec = typeof repo === 'string' ? repo : repo?.repo;
+    if (!spec) continue;
+    let tag = repoVersions[spec] || '';
+    if (!tag) {
+      const key = Object.keys(repoVersions).find((k) => k === spec || k.startsWith(`${spec}|`));
+      if (key) tag = repoVersions[key];
+    }
+    if (tag) parts.push(String(tag).replace(/[^A-Za-z0-9._-]/g, ''));
+  }
+  return parts.length ? `-${parts.join('-')}` : '';
+}
+
+function decide(matrix, apkVersions, releaseExists, suffixFn = () => '') {
   const filtered = [];
   const skipList = [];
   for (const entry of matrix) {
@@ -85,7 +103,8 @@ function decide(matrix, apkVersions, releaseExists) {
       filtered.push(entry);
       continue;
     }
-    const tag = `${entry.name}-v${version}-${entry.patchTag}`;
+    const suffix = suffixFn(entry) || '';
+    const tag = `${entry.name}-v${version}-${entry.patchTag}${suffix}`;
     if (releaseExists(tag, entry)) {
       skipList.push(entry.appId);
     } else {
@@ -245,13 +264,14 @@ function main() {
   for (const entry of matrix) entry.targetVersion = apkVersions[entry.appId];
 
   // Decide.
-  const result = decide(matrix, apkVersions, checkReleaseExists);
+  const suffixFn = (entry) => extraTagSuffix(config, entry.appId, repoVersions);
+  const result = decide(matrix, apkVersions, checkReleaseExists, suffixFn);
 
   // Per-entry log (one line per app, skip or keep).
   for (const entry of matrix) {
     const version = apkVersions[entry.appId];
     if (!version) continue;
-    const tag = `${entry.name}-v${version}-${entry.patchTag}`;
+    const tag = `${entry.name}-v${version}-${entry.patchTag}${suffixFn(entry)}`;
     if (result.skipList.includes(entry.appId)) {
       console.log(`  [${entry.name}] release ${tag} already exists; skipping.`);
     } else {
@@ -274,5 +294,5 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { decide, withoutCompatFailures, buildMatrix, resolveApkVersion, main, isTruthyEnv };
+module.exports = { decide, extraTagSuffix, withoutCompatFailures, buildMatrix, resolveApkVersion, main, isTruthyEnv };
 

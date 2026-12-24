@@ -64,6 +64,40 @@ for app_name in "${APPS[@]}"; do
   # version_str = everything after "<name>-": e.g. "v20.44.38-v1.24.0-dev.8"
   version_str="${apk_basename#"$app_name"-}"
 
+  # Include additional_patch_repos release tags (e.g. morphe-ai-tldr-patches)
+  # so Obtainium detects a new release tag & publishedAt when custom patches bump.
+  extra_suffix=""
+  if [ -f "${CONFIG_FILE:-config.json}" ]; then
+    extra_suffix="$(
+      node -e '
+        const fs = require("node:fs");
+        const cfg = JSON.parse(fs.readFileSync(process.env.CONFIG_FILE || "config.json", "utf8"));
+        const rv = JSON.parse(process.env.REPO_VERSIONS || "{}");
+        const appName = process.argv[1];
+        const entry = Object.values(cfg.patch_repos || {}).find((e) => e && e.name === appName);
+        const extras = Array.isArray(entry?.additional_patch_repos) ? entry.additional_patch_repos : [];
+        const parts = [];
+        for (const repo of extras) {
+          const spec = typeof repo === "string" ? repo : repo?.repo;
+          if (!spec) continue;
+          let tag = rv[spec] || "";
+          if (!tag) {
+            const key = Object.keys(rv).find((k) => k === spec || k.startsWith(spec + "|"));
+            if (key) tag = rv[key];
+          }
+          if (tag) parts.push(String(tag).replace(/[^A-Za-z0-9._-]/g, ""));
+        }
+        process.stdout.write(parts.length ? "-" + parts.join("-") : "");
+      ' "$app_name" 2>/dev/null || true
+    )"
+  fi
+  if [ -n "$extra_suffix" ]; then
+    case "$version_str" in
+      *"$extra_suffix") ;;
+      *) version_str="${version_str}${extra_suffix}" ;;
+    esac
+  fi
+
   TAG="${app_name}-${version_str}"
   TITLE="${app_name} ${version_str}"
   INSTALLS_AS=""
